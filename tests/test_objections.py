@@ -2,9 +2,7 @@
 Tests for src/objections.py — Objection detection and personalised rebuttal generation.
 """
 
-import pytest
-from src.objections import detect_objections, ObjectionMap, ObjectionType, DetectedObjection
-
+from src.objections import ObjectionMap, ObjectionType, detect_objections
 
 # ---------------------------------------------------------------------------
 # Test transcripts

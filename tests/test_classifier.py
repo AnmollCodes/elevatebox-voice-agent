@@ -6,7 +6,6 @@ They verify that the signal-based classifier makes the right call on
 realistic transcript samples including mixed-language inputs.
 """
 
-import pytest
 
 from src.classifier import (
     LeadStatus,

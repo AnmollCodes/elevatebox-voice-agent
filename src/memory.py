@@ -32,8 +32,6 @@ import json
 import os
 import time
 from dataclasses import asdict, dataclass, field
-from typing import Optional
-
 
 # ---------------------------------------------------------------------------
 # CallRecord — one entry in the history
@@ -79,7 +77,7 @@ class LeadProfile:
         return self.call_count > 0
 
     @property
-    def days_since_last_call(self) -> Optional[float]:
+    def days_since_last_call(self) -> float | None:
         if self.last_call_ts == 0:
             return None
         return (time.time() - self.last_call_ts) / 86400
@@ -309,7 +307,7 @@ class LeadMemory:
 
     MAX_HISTORY = 20  # calls stored per lead
 
-    def __init__(self, redis_url: Optional[str] = None) -> None:
+    def __init__(self, redis_url: str | None = None) -> None:
         url = redis_url or os.getenv("REDIS_URL")
         if url:
             try:

@@ -22,8 +22,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Optional
-
 
 # ---------------------------------------------------------------------------
 # Signal bank — same spirit as intelligence.py, kept local for independence
@@ -107,7 +105,7 @@ class SentimentArc:
     labels: list[str]
     arc: str
     momentum: float
-    turning_point: Optional[int]
+    turning_point: int | None
     coaching_note: str
     segment_texts: list[str] = field(default_factory=list)
 

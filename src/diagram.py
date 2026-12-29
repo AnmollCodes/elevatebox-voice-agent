@@ -24,13 +24,9 @@ same bytes without regeneration.
 
 from __future__ import annotations
 
-import hashlib
 import html
-import textwrap
-from typing import Optional
 
 from .classifier import LeadStatus
-
 
 # ---------------------------------------------------------------------------
 # In-memory cache: call_id → SVG bytes
@@ -61,10 +57,10 @@ _DEFAULT_COLOUR = ("#888888", "#F5F5F5", "?")
 def generate_call_diagram(
     call_id: str,
     lead_status: LeadStatus,
-    persona: Optional[str] = None,
-    top_signals: Optional[list[str]] = None,
-    budget: Optional[str] = None,
-    language: Optional[str] = None,
+    persona: str | None = None,
+    top_signals: list[str] | None = None,
+    budget: str | None = None,
+    language: str | None = None,
     candidate_name: str = "Anmol Agarwal",
 ) -> bytes:
     """
@@ -108,7 +104,7 @@ def generate_call_diagram(
     return encoded
 
 
-def get_cached_diagram(call_id: str) -> Optional[bytes]:
+def get_cached_diagram(call_id: str) -> bytes | None:
     """Return cached SVG bytes, or None if not generated yet."""
     return _cache.get(call_id)
 
@@ -134,9 +130,9 @@ _H = 580   # canvas height
 def _render(
     call_id: str,
     lead_status: LeadStatus,
-    persona: Optional[str],
+    persona: str | None,
     top_signals: list[str],
-    budget: Optional[str],
+    budget: str | None,
     language: str,
     candidate_name: str,
 ) -> str:
@@ -158,7 +154,6 @@ def _render(
     persona_text = html.escape(persona.replace("_", " ").title() if persona else "Unknown")
     budget_text = html.escape(budget) if budget else "Not mentioned"
     status_text = lead_status.value.upper()
-    lang_short = language[:2].upper()
 
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{_W}" height="{_H}" viewBox="0 0 {_W} {_H}">

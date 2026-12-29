@@ -5,9 +5,7 @@ Verifies: segment scoring, arc labels, momentum calculation, turning points,
 coaching notes, edge cases (empty, single segment).
 """
 
-import pytest
-from src.trajectory import analyse_trajectory, SentimentArc, _score_segment, _score_to_label
-
+from src.trajectory import SentimentArc, _score_segment, _score_to_label, analyse_trajectory
 
 # ---------------------------------------------------------------------------
 # Helper transcripts

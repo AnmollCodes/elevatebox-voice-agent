@@ -10,12 +10,12 @@ Vapi docs: https://docs.vapi.ai
 """
 
 import logging
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 
 from .config import Config
-from .prompts import AGENT_SYSTEM_PROMPT, AGENT_FIRST_MESSAGE
+from .prompts import AGENT_FIRST_MESSAGE, AGENT_SYSTEM_PROMPT
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +35,7 @@ class VapiClient:
             "Content-Type": "application/json",
         }
         # httpx async client shared across all calls
-        self._http: Optional[httpx.AsyncClient] = None
+        self._http: httpx.AsyncClient | None = None
 
     async def _client(self) -> httpx.AsyncClient:
         """Return the shared async HTTP client, creating it if needed."""
@@ -57,7 +57,7 @@ class VapiClient:
     # Outbound call
     # ------------------------------------------------------------------
 
-    async def place_call(self, phone_number: Optional[str] = None) -> dict[str, Any]:
+    async def place_call(self, phone_number: str | None = None) -> dict[str, Any]:
         """
         Place an outbound call using the configured Vapi phone number.
 

@@ -56,7 +56,7 @@ jobs:
           cache: pip
 
       - name: Install ruff
-        run: pip install ruff>=0.4
+        run: pip install "ruff>=0.15,<1.0"
 
       - name: Run ruff
         run: ruff check src/ tests/ --output-format=github

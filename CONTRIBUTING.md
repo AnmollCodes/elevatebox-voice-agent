@@ -7,7 +7,7 @@ Thank you for your interest in contributing. This is an open-source project — 
 ## Getting started
 
 ```bash
-git clone https://github.com/yourusername/elevate-voice-agent.git
+git clone https://github.com/AnmollCodes/elevatebox-voice-agent.git
 cd elevate-voice-agent
 
 python -m venv .venv

@@ -26,10 +26,8 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .classifier import LeadStatus
-
 
 # ---------------------------------------------------------------------------
 # Evidence record — one piece of supporting data for a classification
@@ -59,7 +57,7 @@ class EvidenceResult:
     status: LeadStatus
     confidence: float                      # 0.0 to 1.0
     evidence: list[Evidence] = field(default_factory=list)
-    budget_detected: Optional[str] = None
+    budget_detected: str | None = None
     language_detected: str = "English"
     reasoning_summary: str = ""            # One sentence for the WhatsApp message
 
@@ -200,7 +198,6 @@ def classify_with_evidence(transcript: str) -> EvidenceResult:
         EvidenceResult with status, confidence, and named evidence trail.
     """
     text = transcript.lower()
-    evidence: list[Evidence] = []
 
     # Score all three categories
     hot_ev = _collect_evidence(text, _HOT_SIGNALS, LeadStatus.HOT)
@@ -208,14 +205,7 @@ def classify_with_evidence(transcript: str) -> EvidenceResult:
     warm_ev = _collect_evidence(text, _WARM_SIGNALS, LeadStatus.WARM)
     cold_ev = _collect_evidence(text, _COLD_SIGNALS, LeadStatus.COLD)
 
-    # Indirect signals only contribute when there are no direct signals (no double-counting)
-    if not hot_ev:
-        all_hot_ev = indirect_hot_ev
-    else:
-        all_hot_ev = hot_ev
-
-    evidence = hot_ev + indirect_hot_ev + warm_ev + cold_ev
-
+    # Indirect signals count for half as much as direct ones
     hot_raw = sum(e.weight for e in hot_ev) + 0.5 * sum(e.weight for e in indirect_hot_ev)
     warm_raw = sum(e.weight for e in warm_ev)
     cold_raw = sum(e.weight for e in cold_ev)
@@ -289,8 +279,6 @@ def _collect_evidence(
         if phrase in text:
             # Find the actual phrase in the original (mixed case) context
             idx = text.find(phrase)
-            ctx_start = max(0, idx - 20)
-            ctx_end = min(len(text), idx + len(phrase) + 20)
             matched = text[idx: idx + len(phrase)]
             found.append(Evidence(
                 signal_name=name,
@@ -354,7 +342,7 @@ def _detect_language(text: str) -> str:
     return "English"
 
 
-def _extract_budget(transcript: str) -> Optional[str]:
+def _extract_budget(transcript: str) -> str | None:
     """Extract budget figure from transcript using regex patterns."""
     patterns = [
         r"₹\s*[\d,]+(?:\s*(?:lakh|thousand|k|l))?",
@@ -373,7 +361,7 @@ def _build_reasoning(
     status: LeadStatus,
     evidence: list[Evidence],
     confidence: float,
-    budget: Optional[str],
+    budget: str | None,
 ) -> str:
     """
     Build a one-sentence human-readable reasoning statement.

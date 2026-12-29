@@ -6,15 +6,13 @@ run without any network access or API keys.
 """
 
 import asyncio
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-import pytest_asyncio
 
 from src.call_handler import CallHandler
 from src.classifier import LeadStatus
 from src.config import Config
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

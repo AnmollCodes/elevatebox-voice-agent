@@ -16,10 +16,15 @@ WhatsApp sends and scheduling are done async so they do not block the response.
 import asyncio
 import logging
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any
 from zoneinfo import ZoneInfo
 
-from .classifier import LeadProfile, LeadStatus, classify_from_transcript, extract_budget_from_transcript
+from .classifier import (
+    LeadProfile,
+    LeadStatus,
+    classify_from_transcript,
+    extract_budget_from_transcript,
+)
 from .config import Config
 from .scheduler import resolve_callback_time, schedule_callback
 from .whatsapp import WhatsAppSender
@@ -171,13 +176,12 @@ class CallHandler:
         profile.callback_time_resolved = resolved_str
 
         # Try to resolve the time for actual scheduling
-        resolved_dt: Optional[datetime] = resolve_callback_time(raw_phrase)
+        resolved_dt: datetime | None = resolve_callback_time(raw_phrase)
 
         if resolved_dt:
             # We schedule an async job — for a real system this would place
             # another Vapi call. For now it logs the intent.
             try:
-                from .vapi_client import VapiClient  # local import to avoid circular dep
                 job_id = schedule_callback(
                     phone_number=self._config.target_phone,
                     callback_time=resolved_dt,

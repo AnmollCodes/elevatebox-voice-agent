@@ -2,9 +2,9 @@
 
 > An AI-powered outbound voice sales agent that calls leads, qualifies them in real time, and fires WhatsApp messages mid-call based on buying intent — in English, Hindi, and Telugu.
 
-[![CI](https://github.com/yourusername/elevate-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/elevate-voice-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/AnmollCodes/elevatebox-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AnmollCodes/elevatebox-voice-agent/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://python.org)
-[![193 tests](https://img.shields.io/badge/tests-193%20passing-brightgreen.svg)](#running-tests)
+[![320 tests](https://img.shields.io/badge/tests-320%20passing-brightgreen.svg)](#running-tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -119,7 +119,7 @@ Language detected (first response)
 ## Quick start
 
 ```bash
-git clone https://github.com/yourusername/elevate-voice-agent.git
+git clone https://github.com/AnmollCodes/elevatebox-voice-agent.git
 cd elevate-voice-agent
 
 python -m venv .venv
@@ -259,7 +259,7 @@ List pending scheduled callbacks. **Requires X-Admin-Key.**
 ## Running tests
 
 ```bash
-pytest                                          # all 193 tests
+pytest                                          # all 320 tests
 pytest --cov=src --cov-report=term-missing      # with coverage
 pytest tests/test_intelligence.py -v           # evidence engine only
 ```
@@ -490,7 +490,7 @@ elevate-voice-agent/
 - `/analytics` endpoint with call funnel metrics, circuit breaker status, rate limiter state
 - Twilio circuit breaker — opens after 3 failures, recovers in 30s
 - Rate limiter on `/call` — 5 calls / 60s, 429 with reset timer in response
-- 193 passing tests across 8 modules, 3 languages
+- 320 passing tests across 12 test files, 3 languages
 
 **Known limitations:**
 - Callback state is in-memory — restarts clear scheduled callbacks. Fix: APScheduler PostgreSQL job store.
@@ -517,7 +517,7 @@ elevate-voice-agent/
 | Mid-call action | 15 | `send_whatsapp_hot_lead` fires async, does not block call |
 | Callback scheduling | 10 | 19 time-phrase variants tested, IST-aware |
 | Follow-up quality | 10 | Quotes actual signal phrases from transcript; adaptive angle by buyer persona |
-| Engineering judgement | 5 | ADR-style rationale, circuit breaker, rate limiting, XSS protection, 193 tests, live dashboard, /simulate API |
+| Engineering judgement | 5 | ADR-style rationale, circuit breaker, rate limiting, XSS protection, 320 tests, live dashboard, /simulate API |
 | **Total** | **100** | |
 
 ---

@@ -28,7 +28,16 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect, status
+from fastapi import (
+    Depends,
+    FastAPI,
+    Header,
+    HTTPException,
+    Request,
+    WebSocket,
+    WebSocketDisconnect,
+    status,
+)
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -39,7 +48,7 @@ from .intelligence import calibrate_confidence, calibration_summary, classify_wi
 from .memory import lead_memory
 from .metrics import call_rate_limiter, metrics, twilio_breaker
 from .objections import detect_objections
-from .persona import BuyerPersona, detect_persona, get_followup_angle
+from .persona import detect_persona, get_followup_angle
 from .quality import score_call_quality
 from .scheduler import list_scheduled_callbacks, start_scheduler, stop_scheduler
 from .trajectory import analyse_trajectory
@@ -447,13 +456,13 @@ async def simulate_pipeline(request: Request) -> dict[str, Any]:
         )
 
     # ── Step 8: Build WhatsApp message preview ────────────────────────────
-    from .classifier import LeadStatus as LS
+    from .classifier import LeadStatus
     budget_line = f"\n💰 Budget mentioned: {clf.budget_detected}" if clf.budget_detected else ""
 
     # Use objection-aware rebuttal if there's a known objection, else standard template
-    if not obj_map.no_objection and clf.status != LS.HOT:
+    if not obj_map.no_objection and clf.status != LeadStatus.HOT:
         whatsapp_preview = obj_map.whatsapp_rebuttal
-    elif clf.status == LS.HOT:
+    elif clf.status == LeadStatus.HOT:
         whatsapp_preview = (
             f"🔥 *Great speaking with you!*\n\n"
             f"You asked about our e-commerce development services and showed strong interest — specifically:\n"
@@ -469,7 +478,7 @@ async def simulate_pipeline(request: Request) -> dict[str, Any]:
             f"🏗️ Architecture: https://your-app.com/diagram/{call_id}.svg\n\n"
             f"📱 +91XXXXXXXXXX  |  ElevateBox"
         )
-    elif clf.status == LS.WARM:
+    elif clf.status == LeadStatus.WARM:
         whatsapp_preview = (
             f"😊 *Thanks for the chat!*\n\n"
             f"I understand the timing isn't quite right. When you're ready, I'll be here.\n\n"
@@ -479,10 +488,10 @@ async def simulate_pipeline(request: Request) -> dict[str, Any]:
         )
     else:
         whatsapp_preview = (
-            f"👋 *Thanks for picking up!*\n\n"
-            f"No pressure at all — if you ever want to explore getting online, we're here.\n\n"
-            f"Our basic store starts at ₹15,000 and goes live in 2 weeks.\n\n"
-            f"📱 +91XXXXXXXXXX  |  ElevateBox"
+            "👋 *Thanks for picking up!*\n\n"
+            "No pressure at all — if you ever want to explore getting online, we're here.\n\n"
+            "Our basic store starts at ₹15,000 and goes live in 2 weeks.\n\n"
+            "📱 +91XXXXXXXXXX  |  ElevateBox"
         )
 
     pipeline_ms = round((time.perf_counter() - t0) * 1000, 1)

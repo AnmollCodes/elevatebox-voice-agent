@@ -10,7 +10,6 @@ Validates:
   - Multilingual signal detection (Hindi + Telugu)
 """
 
-import pytest
 
 from src.persona import (
     BuyerPersona,
@@ -19,7 +18,6 @@ from src.persona import (
     detect_persona,
     get_followup_angle,
 )
-
 
 # ---------------------------------------------------------------------------
 # Executive persona

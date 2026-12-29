@@ -7,16 +7,16 @@ on any transcript and returns structured JSON. These tests verify the
 contract is stable and correct.
 """
 
+# ---------------------------------------------------------------------------
+# We stub Config.from_env so tests don't need a real .env
+# ---------------------------------------------------------------------------
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 
 from src.main import app
 
-# ---------------------------------------------------------------------------
-# We stub Config.from_env so tests don't need a real .env
-# ---------------------------------------------------------------------------
-
-import os
 os.environ.setdefault("VAPI_API_KEY",           "test-vapi-key")
 os.environ.setdefault("VAPI_PHONE_NUMBER_ID",   "test-phone-number-id")
 os.environ.setdefault("VAPI_ASSISTANT_ID",      "test-assistant-id")

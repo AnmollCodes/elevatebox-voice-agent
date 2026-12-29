@@ -14,7 +14,6 @@ production WhatsApp sender. Instructions in README.
 
 import asyncio
 import logging
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -65,8 +64,8 @@ class WhatsAppSender:
         self,
         to: str,
         call_context: str,
-        budget: Optional[str] = None,
-        timeline: Optional[str] = None,
+        budget: str | None = None,
+        timeline: str | None = None,
     ) -> bool:
         """
         Send the mid-call WhatsApp message to a HOT lead.
@@ -91,8 +90,8 @@ class WhatsAppSender:
         to: str,
         call_context: str,
         lead_status: str,
-        barrier: Optional[str] = None,
-        callback_time: Optional[str] = None,
+        barrier: str | None = None,
+        callback_time: str | None = None,
     ) -> bool:
         """
         Send the comprehensive post-call WhatsApp summary.
@@ -121,8 +120,8 @@ class WhatsAppSender:
     def _build_hot_message(
         self,
         call_context: str,
-        budget: Optional[str],
-        timeline: Optional[str],
+        budget: str | None,
+        timeline: str | None,
     ) -> str:
         """Build the mid-call HOT lead WhatsApp message body."""
         extras = []
@@ -146,8 +145,8 @@ class WhatsAppSender:
         self,
         call_context: str,
         lead_status: str,
-        barrier: Optional[str],
-        callback_time: Optional[str],
+        barrier: str | None,
+        callback_time: str | None,
     ) -> str:
         """Build the post-call WhatsApp message body based on lead status."""
         status_note = ""
@@ -180,7 +179,7 @@ class WhatsAppSender:
         self,
         to: str,
         body: str,
-        media_urls: Optional[list[str]] = None,
+        media_urls: list[str] | None = None,
     ) -> bool:
         """
         Fire the Twilio API call in a thread pool so it does not block the
@@ -211,7 +210,7 @@ class WhatsAppSender:
         self,
         to: str,
         body: str,
-        media_urls: Optional[list[str]] = None,
+        media_urls: list[str] | None = None,
     ) -> bool:
         """
         Synchronous Twilio API call. Run this only inside run_in_executor.

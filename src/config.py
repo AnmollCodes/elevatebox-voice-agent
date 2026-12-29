@@ -5,10 +5,9 @@ All configurable values come from environment variables — no hardcoded secrets
 Fail fast at startup if required vars are missing.
 """
 
-import os
 import logging
-from dataclasses import dataclass, field
-from typing import Optional
+import os
+from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
 

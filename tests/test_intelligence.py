@@ -11,14 +11,11 @@ Validates:
   - Edge cases: empty transcript, conflicting signals, weak-only signals
 """
 
-import pytest
 
 from src.classifier import LeadStatus
 from src.intelligence import (
-    EvidenceResult,
     classify_with_evidence,
 )
-
 
 # ---------------------------------------------------------------------------
 # HOT classification

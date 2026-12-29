@@ -10,7 +10,6 @@ Validates:
   - HTML entities are escaped (no XSS via signal phrases)
 """
 
-import pytest
 
 from src.classifier import LeadStatus
 from src.diagram import (
@@ -19,7 +18,6 @@ from src.diagram import (
     generate_call_diagram,
     get_cached_diagram,
 )
-
 
 CALL_ID = "test-call-abc123"
 CALL_ID_HOT = "call-hot-001"

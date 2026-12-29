@@ -13,11 +13,10 @@ or a dedicated queue (Celery + Redis).
 import logging
 import re
 from datetime import datetime, timedelta
-from typing import Optional
 from zoneinfo import ZoneInfo
 
-from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.jobstores.memory import MemoryJobStore
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +24,7 @@ logger = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
 
 # Singleton scheduler — started once when the app boots
-_scheduler: Optional[AsyncIOScheduler] = None
+_scheduler: AsyncIOScheduler | None = None
 
 
 def get_scheduler() -> AsyncIOScheduler:
@@ -98,7 +97,7 @@ _WEEKDAY_NAMES = [
 ]
 
 
-def resolve_callback_time(phrase: str, reference_now: Optional[datetime] = None) -> Optional[datetime]:
+def resolve_callback_time(phrase: str, reference_now: datetime | None = None) -> datetime | None:
     """
     Convert a natural language callback phrase into a timezone-aware datetime.
 
@@ -118,8 +117,8 @@ def resolve_callback_time(phrase: str, reference_now: Optional[datetime] = None)
     now = reference_now or datetime.now(IST)
     text = phrase.lower().strip()
 
-    target_date: Optional[datetime] = None
-    target_hour: Optional[int] = None
+    target_date: datetime | None = None
+    target_hour: int | None = None
     target_minute: int = 0
 
     # --- Resolve the day ---

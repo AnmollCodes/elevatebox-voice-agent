@@ -4,9 +4,7 @@ Tests for src/quality.py — Call quality scorer.
 Verifies: scoring dimensions, grade calculation, coaching notes, edge cases.
 """
 
-import pytest
-from src.quality import score_call_quality, QualityScore, _split_sides, _grade
-
+from src.quality import QualityScore, _grade, _split_sides, score_call_quality
 
 # ---------------------------------------------------------------------------
 # Test transcripts

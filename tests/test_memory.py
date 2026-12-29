@@ -5,10 +5,9 @@ Verifies: storage, retrieval, history limits, context snippets, persona openers,
 Redis fallback, singleton behavior.
 """
 
-import time
 import pytest
-from src.memory import LeadMemory, LeadProfile, CallRecord
 
+from src.memory import CallRecord, LeadMemory, LeadProfile
 
 PHONE = "+919876543210"
 PHONE2 = "+918888888888"

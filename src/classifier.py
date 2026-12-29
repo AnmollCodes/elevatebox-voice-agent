@@ -13,9 +13,8 @@ Complexity here creates maintenance debt with little gain.
 """
 
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -32,15 +31,15 @@ class LeadProfile:
     """Everything we know about the lead after the call."""
 
     status: LeadStatus = LeadStatus.UNKNOWN
-    customer_name: Optional[str] = None
-    business_type: Optional[str] = None
-    products: Optional[str] = None
-    budget: Optional[str] = None
-    timeline: Optional[str] = None
-    features: Optional[str] = None
-    barrier: Optional[str] = None           # What is blocking a WARM lead
-    callback_time: Optional[str] = None     # Raw phrase: "tomorrow morning"
-    callback_time_resolved: Optional[str] = None  # ISO-ish: "2026-08-23 10:00 IST"
+    customer_name: str | None = None
+    business_type: str | None = None
+    products: str | None = None
+    budget: str | None = None
+    timeline: str | None = None
+    features: str | None = None
+    barrier: str | None = None           # What is blocking a WARM lead
+    callback_time: str | None = None     # Raw phrase: "tomorrow morning"
+    callback_time_resolved: str | None = None  # ISO-ish: "2026-08-23 10:00 IST"
     language_used: str = "English"
     call_duration_seconds: int = 0
     transcript: str = ""
@@ -187,7 +186,7 @@ def _score_signals(text: str, signals: list[tuple[str, float]]) -> float:
     return min(total, 1.0)
 
 
-def extract_budget_from_transcript(transcript: str) -> Optional[str]:
+def extract_budget_from_transcript(transcript: str) -> str | None:
     """
     Best-effort extraction of a budget figure from the transcript.
     Looks for Rupee symbols, lakh/thousand patterns, and numeric ranges.

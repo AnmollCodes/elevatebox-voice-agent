@@ -8,8 +8,6 @@ The reference_now parameter freezes time so results are deterministic.
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import pytest
-
 from src.scheduler import resolve_callback_time
 
 IST = ZoneInfo("Asia/Kolkata")

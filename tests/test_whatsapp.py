@@ -5,7 +5,7 @@ These tests verify the message content and structure without making
 any real Twilio API calls.
 """
 
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 

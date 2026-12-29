@@ -40,10 +40,8 @@ import time
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional
 
 from .classifier import LeadStatus
-
 
 # ---------------------------------------------------------------------------
 # Per-call record
@@ -56,27 +54,27 @@ class CallRecord:
     call_id: str
     phone_masked: str              # first 6 digits + ****
     started_at: float              # Unix timestamp (time.time())
-    ended_at: Optional[float] = None
-    duration_seconds: Optional[float] = None
-    lead_status: Optional[LeadStatus] = None
-    persona: Optional[str] = None
-    language: Optional[str] = None
-    budget_detected: Optional[str] = None
+    ended_at: float | None = None
+    duration_seconds: float | None = None
+    lead_status: LeadStatus | None = None
+    persona: str | None = None
+    language: str | None = None
+    budget_detected: str | None = None
     mid_call_whatsapp_sent: bool = False
     post_call_whatsapp_sent: bool = False
     callback_scheduled: bool = False
-    classification_confidence: Optional[float] = None
+    classification_confidence: float | None = None
 
     def finalise(
         self,
         lead_status: LeadStatus,
-        persona: Optional[str] = None,
-        language: Optional[str] = None,
-        budget_detected: Optional[str] = None,
+        persona: str | None = None,
+        language: str | None = None,
+        budget_detected: str | None = None,
         mid_call_whatsapp_sent: bool = False,
         post_call_whatsapp_sent: bool = False,
         callback_scheduled: bool = False,
-        classification_confidence: Optional[float] = None,
+        classification_confidence: float | None = None,
     ) -> None:
         """Mutate to record call outcome (called once per call)."""
         self.ended_at = time.time()
@@ -117,7 +115,7 @@ class MetricsStore:
         self._records.append(record)
         return record
 
-    def get(self, call_id: str) -> Optional[CallRecord]:
+    def get(self, call_id: str) -> CallRecord | None:
         """Look up a call record by call_id."""
         for r in self._records:
             if r.call_id == call_id:
@@ -249,7 +247,7 @@ class CircuitBreaker:
     recovery_timeout_seconds: float = 30.0 # time before trying half-open
     _state: CircuitState = field(default=CircuitState.CLOSED, init=False)
     _consecutive_failures: int = field(default=0, init=False)
-    _opened_at: Optional[float] = field(default=None, init=False)
+    _opened_at: float | None = field(default=None, init=False)
 
     def allow_request(self) -> bool:
         """
